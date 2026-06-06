@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Lumina - Create an Account</title>
+  
+  <!-- Tailwind CSS & Material Icons -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Custom styles -->
+  <link href="css/style.css" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#fcf9f8",
+            "tertiary-container": "#cca830",
+            "secondary": "#536254",
+            "inverse-on-surface": "#f3f0ef",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#ffb5a1",
+            "on-background": "#1c1b1b",
+            "primary-fixed-dim": "#ffb5a1",
+            "surface-container": "#f0eded",
+            "on-tertiary-fixed-variant": "#574500",
+            "on-tertiary-fixed": "#241a00",
+            "outline": "#8a726b",
+            "primary-container": "#bf5336",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#eae7e7",
+            "error": "#ba1a1a",
+            "surface-container-highest": "#e5e2e1",
+            "surface-variant": "#e5e2e1",
+            "on-primary-fixed-variant": "#82270d",
+            "on-primary-fixed": "#3b0800",
+            "surface-tint": "#a23e23",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "surface-dim": "#dcd9d9",
+            "outline-variant": "#ddc0b9",
+            "inverse-surface": "#313030",
+            "on-tertiary-container": "#4f3e00",
+            "on-primary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#3c4a3d",
+            "on-secondary-fixed": "#111f14",
+            "secondary-fixed": "#d6e7d5",
+            "on-surface-variant": "#57423d",
+            "secondary-fixed-dim": "#bacbba",
+            "surface-bright": "#fcf9f8",
+            "tertiary-fixed-dim": "#e9c349",
+            "primary": "#9f3c20",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff",
+            "tertiary-fixed": "#ffe088",
+            "on-surface": "#1c1b1b",
+            "background": "#fcf9f8",
+            "primary-fixed": "#ffdbd1",
+            "on-secondary-container": "#59685a",
+            "secondary-container": "#d6e7d5",
+            "tertiary": "#735c00",
+            "error-container": "#ffdad6"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "container-max": "1280px",
+            "stack-sm": "12px",
+            "base": "8px",
+            "margin-mobile": "20px",
+            "stack-lg": "48px",
+            "stack-xl": "80px",
+            "gutter": "24px",
+            "stack-md": "24px",
+            "margin-desktop": "64px"
+          },
+          fontFamily: {
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Playfair Display"],
+            "label-md": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"]
+          },
+          fontSize: {
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-md": ["32px", { "lineHeight": "1.2", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col pt-20 transition-colors duration-300">
+
+  <header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/30 transition-all duration-300">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto">
+      <a class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary dark:text-inverse-primary tracking-tight" href="index.html">
+        Lumina
+      </a>
+      <nav class="hidden md:flex gap-gutter items-center">
+        <a class="font-label-md text-label-md text-primary dark:text-inverse-primary border-b-2 border-primary pb-1" href="shop.html">Shop</a>
+        <a class="font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary transition-colors" href="shop.html?category=home">Home Objects</a>
+        <a class="font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary transition-colors" href="shop.html?category=apparel">Apparel</a>
+        <a class="font-label-md text-label-md text-on-surface-variant dark:text-inverse-on-surface/80 hover:text-primary transition-colors" href="shop.html?category=skincare">Skincare</a>
+      </nav>
+      <div class="flex gap-stack-sm items-center text-primary dark:text-inverse-primary">
+        <button id="dark-mode-toggle" class="flex items-center justify-center w-10 h-10 hover:bg-surface-container-high dark:hover:bg-[#4a4743] rounded-full transition-colors">
+          <span class="material-symbols-outlined text-[24px]">dark_mode</span>
+        </button>
+        <a href="shop.html" class="flex items-center justify-center w-10 h-10 hover:bg-surface-container-high dark:hover:bg-[#4a4743] rounded-full transition-colors">
+          <span class="material-symbols-outlined text-[24px]">search</span>
+        </a>
+        <button class="auth-btn-icon flex items-center justify-center w-10 h-10 hover:bg-surface-container-high dark:hover:bg-[#4a4743] rounded-full transition-colors">
+          <span class="material-symbols-outlined text-[24px]">person</span>
+        </button>
+        <button id="cart-toggle" class="flex items-center justify-center w-10 h-10 hover:bg-surface-container-high dark:hover:bg-[#4a4743] rounded-full transition-colors relative">
+          <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+          <span class="cart-count-badge absolute top-0.5 right-0.5 bg-[#c85a3c] text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold hidden">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Register Main Container -->
+  <main class="flex-grow flex items-center justify-center py-16 px-margin-mobile md:px-margin-desktop max-w-lg mx-auto w-full">
+    <!-- Register Section -->
+    <div id="register-section" class="w-full bg-white dark:bg-[#313030] rounded-xl p-8 border border-[#E6E1D8] dark:border-outline/20 shadow-md">
+      <h2 class="font-headline-sm text-headline-sm text-center mb-2 text-on-surface dark:text-inverse-on-surface">Create an Account</h2>
+      <p class="font-body-md text-sm text-center text-on-surface-variant dark:text-inverse-on-surface/60 mb-8">Begin your journey towards mindful living.</p>
+      
+      <form id="register-form" class="space-y-6">
+        <div class="flex flex-col">
+          <label class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-on-surface/70 mb-1" for="register-name">Full Name</label>
+          <input required type="text" id="register-name" class="bg-transparent border-0 border-b border-outline-variant/60 focus:border-primary focus:ring-0 py-2 w-full font-body-md text-on-surface dark:text-inverse-on-surface" placeholder="Eleanor Vance">
+        </div>
+        <div class="flex flex-col">
+          <label class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-on-surface/70 mb-1" for="register-email">Email Address</label>
+          <input required type="email" id="register-email" class="bg-transparent border-0 border-b border-outline-variant/60 focus:border-primary focus:ring-0 py-2 w-full font-body-md text-on-surface dark:text-inverse-on-surface" placeholder="you@example.com">
+        </div>
+        <div class="flex flex-col">
+          <label class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-on-surface/70 mb-1" for="register-password">Password</label>
+          <input required type="password" id="register-password" class="bg-transparent border-0 border-b border-outline-variant/60 focus:border-primary focus:ring-0 py-2 w-full font-body-md text-on-surface dark:text-inverse-on-surface" placeholder="Create a password">
+        </div>
+        <button type="submit" class="w-full bg-[#C85A3C] text-white font-label-md py-3.5 rounded-full btn-press hover:bg-primary-container shadow-sm">
+          Register
+        </button>
+      </form>
+      
+      <div class="mt-8 text-center text-sm font-body-md text-on-surface-variant dark:text-inverse-on-surface/75">
+        Already have an account? 
+        <a href="login.html" class="text-primary dark:text-inverse-primary border-b border-primary/30 hover:border-primary font-medium ml-1">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Component -->
+  <footer class="w-full py-stack-xl bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant/20 dark:border-outline/20">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+        <span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Lumina</span>
+        <p class="font-body-md text-on-surface-variant/70 dark:text-inverse-on-surface/50 text-sm">
+          © 2026 Lumina. Crafted for mindful living.
+        </p>
+      </div>
+      <div class="col-span-1 md:col-span-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <h5 class="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface font-semibold mb-2 uppercase tracking-wider">Legal</h5>
+          <a class="font-body-md text-sm text-on-surface-variant/70 dark:text-inverse-on-surface/70 hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Privacy Policy</a>
+          <a class="font-body-md text-sm text-on-surface-variant/70 dark:text-inverse-on-surface/70 hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Terms of Service</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h5 class="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface font-semibold mb-2 uppercase tracking-wider">Support</h5>
+          <a class="font-body-md text-sm text-on-surface-variant/70 dark:text-inverse-on-surface/70 hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Shipping & Returns</a>
+          <a class="font-body-md text-sm text-on-surface-variant/70 dark:text-inverse-on-surface/70 hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Contact Us</a>
+        </div>
+        <div class="col-span-1 sm:col-span-2 md:col-span-2 flex flex-col gap-3">
+          <h5 class="font-label-sm text-label-sm text-on-surface dark:text-inverse-on-surface font-semibold mb-2 uppercase tracking-wider">Newsletter</h5>
+          <p class="font-body-md text-sm text-on-surface-variant/70 dark:text-inverse-on-surface/50 mb-2">Subscribe to receive updates, access to exclusive deals, and more.</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); showToast('Subscribed to journal!'); this.reset();">
+            <input required class="bg-transparent border-0 border-b border-outline-variant/50 focus:border-primary focus:ring-0 px-0 py-2 w-full font-body-md text-on-surface dark:text-inverse-on-surface placeholder:text-on-surface-variant/50 transition-colors" placeholder="Enter your email" type="email"/>
+            <button class="font-label-md text-primary dark:text-inverse-primary hover:text-primary-container transition-colors uppercase tracking-wider whitespace-nowrap" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer (Slide-in) -->
+  <div class="fixed inset-0 bg-on-surface/20 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300" id="cart-drawer-overlay"></div>
+  <div class="fixed top-0 right-0 h-full w-full sm:w-96 md:w-[400px] bg-white dark:bg-[#313030] z-[60] transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] flex flex-col ambient-shadow-lvl2 border-l border-[#E6E1D8] dark:border-outline/20" id="cart-drawer">
+    <div class="px-6 py-6 border-b border-outline-variant/30 flex justify-between items-center bg-white dark:bg-[#313030] z-10">
+      <h2 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface flex items-center">
+        Cart <span class="cart-count-badge ml-2 font-label-md text-label-md bg-surface-container dark:bg-[#4a4743] text-on-surface dark:text-inverse-on-surface px-2 py-0.5 rounded-full text-xs">0</span>
+      </h2>
+      <button aria-label="Close cart" class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full focus:outline-none bg-surface-container-low dark:bg-[#4a4743]" id="close-drawer">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <!-- Drawer Items -->
+    <div class="flex-grow overflow-y-auto custom-scrollbar p-6 space-y-6" id="drawer-items">
+      <!-- Generated Dynamically -->
+    </div>
+    <!-- Drawer Footer -->
+    <div class="px-6 py-6 border-t border-outline-variant/30 bg-white dark:bg-[#313030] z-10">
+      <div class="flex justify-between items-center mb-6">
+        <span class="font-label-md text-on-surface-variant">Subtotal</span>
+        <span class="font-headline-sm text-on-surface dark:text-inverse-on-surface" id="drawer-subtotal">$0.00</span>
+      </div>
+      <div class="flex flex-col space-y-3">
+        <a href="cart.html" class="w-full text-center bg-surface-container dark:bg-[#4a4743] text-on-surface dark:text-inverse-on-surface font-label-md text-label-md py-3 rounded-full btn-press hover:bg-surface-dim dark:hover:bg-[#57423d] border border-outline-variant/50">
+          View Full Cart
+        </a>
+        <a href="checkout.html" class="w-full text-center bg-primary text-on-primary font-label-md text-label-md py-3 rounded-full btn-press hover:bg-surface-tint">
+          Checkout
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Main Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
