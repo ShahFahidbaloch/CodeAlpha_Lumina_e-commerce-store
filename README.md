@@ -1,92 +1,240 @@
-# Lumina - Modern E-commerce Store
+# Lumina - Premium E-commerce Store
 
-Lumina is a premium, full-stack e-commerce store styled exactly to match the **Warm Minimalism** design system created in Stitch. The application has a clean, zero-configuration setup utilizing a single Express process to serve the static frontend pages alongside a JSON API, saving state locally in a lightweight SQLite database.
+Lumina is a warm minimalist full-stack e-commerce store inspired by a Stitch design system. It combines a refined static storefront with an Express API, MongoDB persistence, JWT authentication, cart synchronization, checkout, and order history.
+
+The frontend is intentionally built with pure HTML, Tailwind CSS via CDN, custom CSS, and vanilla JavaScript. The backend serves both the static pages and JSON API from one Node.js process.
 
 ## Features
 
-- **Homepage**: Bento-grid categories, testimonials, newsletter form, best sellers.
-- **Catalog/Shop**: Live search bar, category selection, price range filters, price/newest sorting.
-- **Product Details**: Complete photo gallery switcher, size and color variant selectors, description, specs tabs.
-- **Shopping Cart**: Real-time slide-in cart drawer + full cart page with quantity updates, line-item subtotaling, tax/shipping estimation, and backend synchronizations.
-- **Authentication**: Form panels to Register and Login with password encryption (bcrypt) and session storage (JWT).
-- **Checkout Flow**: Billing/shipping details, credit card inputs, simulated payment, and success screens.
-- **My Account**: Order history list showing image thumbnails, status tags, and order details.
-- **Dark Mode**: High-fidelity dark mode toggle that synchronizes perfectly across all pages.
-
----
+- Premium homepage with Stitch-inspired hero, Ken Burns motion, bento category layout, best sellers, testimonials, and newsletter form.
+- Shop/catalog page with search, category filtering, price filters, sorting, premium product cards, quick add, and wishlist actions.
+- Product detail page with gallery thumbnails, color/size variants, wishlist, add to cart, ratings, and details accordions.
+- Smooth cart drawer with backdrop blur, quantity controls, subtotal updates, empty state, and full cart page.
+- Checkout flow with shipping/payment fields, order summary, simulated payment, and account redirect.
+- Authentication with register/login forms, bcrypt password hashing, JWT sessions, and protected cart/order routes.
+- Account page with order history and logout.
+- High quality dark mode with synchronized state across pages.
+- Toast notifications, loading skeletons, micro-interactions, and mobile-friendly layout.
+- Playwright browser tests for key UI flows.
 
 ## Tech Stack
 
-- **Frontend**: Pure HTML5, Tailwind CSS (loaded via CDN using Stitch config extensions), Vanilla JavaScript.
-- **Backend**: Node.js + Express.js.
-- **Database**: Native SQLite (`node:sqlite`) - zero compilation issues, runs immediately.
-- **Session Security**: JSON Web Tokens (`jsonwebtoken`), password hashing (`bcryptjs`).
+### Frontend
 
----
+- HTML5
+- Tailwind CSS loaded from CDN
+- Custom CSS in `frontend/css/style.css`
+- Vanilla JavaScript in `frontend/js/app.js`
+- Google Fonts: Inter and Playfair Display
+- Material Symbols icons
+
+### Backend
+
+- Node.js
+- Express.js
+- MongoDB with Mongoose
+- JWT authentication using `jsonwebtoken`
+- Password hashing using `bcryptjs`
+- CORS and dotenv
+
+### Testing
+
+- Playwright via `@playwright/test`
 
 ## Project Structure
 
 ```text
 lumina-ecommerce/
-├── frontend/
-│   ├── index.html         # Homepage
-│   ├── shop.html          # Product catalog
-│   ├── product.html       # Product detail view
-│   ├── cart.html          # Shopping cart page
-│   ├── login.html         # Register & Sign In forms
-│   ├── checkout.html      # Shipping & Payment fields
-│   ├── account.html       # Order history dashboard
-│   ├── css/
-│   │   └── style.css      # Toasts, dark overrides, loaders
-│   └── js/
-│       └── app.js         # Frontend controller & api sync
-├── backend/
-│   ├── server.js          # Express app configuration
-│   ├── db.js              # SQLite DB initialization & product seed
-│   ├── routes/
-│   │   ├── userRoutes.js
-│   │   ├── productRoutes.js
-│   │   ├── cartRoutes.js
-│   │   └── orderRoutes.js
-│   ├── controllers/
-│   │   ├── userController.js
-│   │   ├── productController.js
-│   │   ├── cartController.js
-│   │   └── orderController.js
-│   └── middleware/
-│       └── auth.js        # JWT header validation middleware
-├── .env                   # Environment config variables
-├── package.json           # Node dependencies list
-└── README.md              # Project documentation
+|-- backend/
+|   |-- controllers/
+|   |   |-- cartController.js
+|   |   |-- orderController.js
+|   |   |-- productController.js
+|   |   `-- userController.js
+|   |-- middleware/
+|   |   `-- auth.js
+|   |-- models/
+|   |   |-- Cart.js
+|   |   |-- Order.js
+|   |   |-- Product.js
+|   |   `-- User.js
+|   |-- routes/
+|   |   |-- cartRoutes.js
+|   |   |-- orderRoutes.js
+|   |   |-- productRoutes.js
+|   |   `-- userRoutes.js
+|   |-- db.js
+|   `-- server.js
+|-- frontend/
+|   |-- css/
+|   |   `-- style.css
+|   |-- js/
+|   |   `-- app.js
+|   |-- account.html
+|   |-- cart.html
+|   |-- checkout.html
+|   |-- index.html
+|   |-- login.html
+|   |-- product.html
+|   |-- register.html
+|   `-- shop.html
+|-- tests/
+|   `-- lumina-ui-check.spec.js
+|-- .gitignore
+|-- design_system.md
+|-- package.json
+|-- package-lock.json
+`-- README.md
 ```
-
----
 
 ## Getting Started
 
 ### Prerequisites
 
-Ensure you have **Node.js v22.0.0 or higher** installed. To check your version, run:
+- Node.js 22 or newer
+- npm
+- MongoDB connection string
+
+Check Node:
+
 ```bash
 node -v
 ```
 
-### Installation
+### Install Dependencies
 
-1. Open a terminal in the `lumina-ecommerce` root folder.
-2. Install the Node package dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+npm install
+```
 
-### Running the App
+### Environment Variables
 
-Start the development server with live watch mode:
+Create a `.env` file in the project root:
+
+```env
+PORT=5000
+JWT_SECRET=replace-with-a-secure-secret
+MONGO_URI=your-mongodb-connection-string
+```
+
+Do not commit `.env`. It is ignored by `.gitignore`.
+
+## Run The App
+
+Start normally:
+
+```bash
+npm start
+```
+
+Start with Node watch mode:
+
 ```bash
 npm run dev
 ```
 
-The server will automatically boot, initialize the SQLite database `backend/lumina.db`, seed the 12 sample products, and run at:
-👉 **[http://localhost:5000](http://localhost:5000)**
+Open:
 
-Open this URL in your web browser to experience the Lumina store!
+```text
+http://localhost:5000
+```
+
+## API Routes
+
+### Users
+
+```text
+POST /api/users/register
+POST /api/users/login
+```
+
+### Products
+
+```text
+GET /api/products
+GET /api/products/:id
+```
+
+### Cart
+
+Protected with JWT:
+
+```text
+GET /api/cart
+POST /api/cart
+```
+
+### Orders
+
+Protected with JWT:
+
+```text
+POST /api/orders
+GET /api/orders
+```
+
+Protected requests must include:
+
+```text
+Authorization: Bearer <token>
+```
+
+## Frontend Notes
+
+`frontend/js/app.js` controls the shared frontend behavior:
+
+- Global cart state
+- Wishlist state
+- Product rendering
+- Search/filter/sort
+- Cart drawer
+- Checkout submit
+- Login/register
+- Account order loading
+- Dark mode
+- Toasts and loading fallbacks
+
+If the backend API is unavailable during frontend-only testing, the app uses fallback sample products so the UI remains usable.
+
+## Testing
+
+The project includes a Playwright UI check:
+
+```bash
+npx playwright test --browser=chromium
+```
+
+The test covers:
+
+- Homepage render
+- Product card render
+- Dark mode toggle
+- Cart drawer open/close
+- Quick add to cart
+- Wishlist action
+- Shop search filtering
+- Product detail add to cart
+- Cart, checkout, login, and register page surfaces
+- Mobile quick-add flow
+
+If Playwright browsers are missing, install Chromium:
+
+```bash
+npx playwright install chromium
+```
+
+## Git Notes
+
+The `.gitignore` excludes files that should not be committed:
+
+- `node_modules/`
+- `.env` files
+- logs
+- local database files
+- Playwright reports/test results
+- build/cache folders
+- OS/editor files
+
+## Important Note
+
+The current code uses MongoDB with Mongoose. If an old `backend/lumina.db` file exists locally, it is a leftover local artifact and is ignored by Git.
